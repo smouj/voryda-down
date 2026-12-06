@@ -102,6 +102,7 @@ public enum DownloadEventType
     Merging,
     Destination,
     Extracting,
+    Converting,
     Error
 }
 

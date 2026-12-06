@@ -18,18 +18,34 @@ public record DownloadSettings(
     public bool EmbedMetadata { get; init; }
     public bool EmbedThumbnail { get; init; }
     public bool WriteSubtitles { get; init; }
+    public bool ExportLandscape16x9 { get; init; }
     /// <summary>
     /// Returns the yt-dlp format string for the selected quality preset.
     /// </summary>
-    public string GetFormatArg() => Quality switch
+    public string GetFormatArg(bool ffmpegAvailable = true)
     {
-        "best" => "bv*[height<=?1080]+ba/b[height<=?1080]/b",
-        "1080p" => "bv*[height<=?1080]+ba/b[height<=?1080]/b",
-        "720p" => "bv*[height<=?720]+ba/b[height<=?720]/b",
-        "480p" => "bv*[height<=?480]+ba/b[height<=?480]/b",
-        "audio" => "ba/b",
-        _ => "bv*[height<=?1080]+ba/b[height<=?1080]/b"
-    };
+        if (!ffmpegAvailable && Quality != "audio")
+        {
+            // Without FFmpeg, choose a progressive format that already contains audio
+            // instead of selecting separate streams that yt-dlp cannot merge.
+            return Quality switch
+            {
+                "720p" => "b[height<=?720]/b",
+                "480p" => "b[height<=?480]/b",
+                _ => "b[height<=?1080]/b"
+            };
+        }
+
+        return Quality switch
+        {
+            "best" => "bv*[height<=?1080]+ba/b[height<=?1080]/b",
+            "1080p" => "bv*[height<=?1080]+ba/b[height<=?1080]/b",
+            "720p" => "bv*[height<=?720]+ba/b[height<=?720]/b",
+            "480p" => "bv*[height<=?480]+ba/b[height<=?480]/b",
+            "audio" => "ba/b",
+            _ => "bv*[height<=?1080]+ba/b[height<=?1080]/b"
+        };
+    }
 
     /// <summary>
     /// Returns the merge output format. Audio-only downloads use m4a; everything else uses mp4.

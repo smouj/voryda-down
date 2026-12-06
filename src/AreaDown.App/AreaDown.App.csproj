@@ -18,4 +18,10 @@
     <ProjectReference Include="..\AreaDown.Core\AreaDown.Core.csproj" />
     <ProjectReference Include="..\AreaDown.Downloader\AreaDown.Downloader.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\THIRD_PARTY.md" Link="THIRD_PARTY.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\third_party\licenses\yt-dlp-LICENSE" Link="third_party\yt-dlp-LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\third_party\licenses\yt-dlp-THIRD_PARTY_LICENSES.txt" Link="third_party\yt-dlp-THIRD_PARTY_LICENSES.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\third_party\licenses\FFmpeg-LICENSE.txt" Link="third_party\FFmpeg-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

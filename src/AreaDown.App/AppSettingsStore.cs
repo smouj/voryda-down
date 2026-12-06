@@ -16,6 +16,9 @@ public sealed record AppSettings(
     public bool EmbedMetadata { get; init; } = true;
     public bool EmbedThumbnail { get; init; }
     public bool WriteSubtitles { get; init; }
+    public bool ExportLandscape16x9 { get; init; }
+    public string RadarProfileName { get; init; } = "";
+    public string RadarQuery { get; init; } = "";
     private static readonly string SettingsPath = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
         "AreaDown", "settings.json");
